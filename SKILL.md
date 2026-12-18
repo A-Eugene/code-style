@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: Rules for writing and reviewing code: the shortest version that works, one job per function or module, names that make the flow readable, typed signatures and typed constants, keyword arguments, files ordered as you would explain them, classes only where data lives, qualified calls, entry points apart from libraries, following the codebase, no suppressed type or lint errors, a check for any mistake made twice, errors that surface, comments that say why, tests that fail on broken code, code that matches the proposal it implements, and UI without explanatory text. Load it on any turn that writes, edits or reviews code.
+description: Rules for writing and reviewing code: the shortest version that works, one job per function or module, names that make the flow readable, typed signatures and typed constants, keyword arguments, files ordered as you would explain them, classes only where data lives, qualified calls, entry points apart from libraries, files grouped by feature, following the codebase or recommending a fix when its structure is poor, no suppressed type or lint errors, a check for any mistake made twice, errors that surface, comments that say why, tests that fail on broken code, code that matches the proposal it implements, and UI without explanatory text. Load it on any turn that writes, edits or reviews code.
 ---
 
 # code-style
@@ -73,9 +73,19 @@ description: Rules for writing and reviewing code: the shortest version that wor
 - **Keep entry points apart from modules that are only imported.** Pages,
   routes, command-line tools and scripts sit where a reader looks for things
   to run. Library modules never start anything when imported.
-- **Follow the codebase.** Before adding a pattern, find how the repository
-  already solves the same problem and do it that way. A second way of doing
-  one thing is a cost every reader pays.
+- **Group files by feature, not by kind.** A feature's code shares one folder
+  (`features/seats/` holds its queries, booking logic and seat map), not
+  top-level `components/`, `actions/` and `queries/` folders that each hold a
+  slice of every feature. A file sits next to the code that uses it, and moves
+  to a shared folder only once a second feature needs it. Where the framework
+  fixes a folder, such as Next's `app/` or Android's `res/`, keep that folder
+  and group by feature inside or beside it.
+- **Follow the codebase.** Before adding a pattern or a file, find how the
+  repository already solves the same problem or lays out the same kind of
+  code, and do it that way. A second way of doing one thing is a cost every
+  reader pays. When the existing way breaks a rule here, such as files grouped
+  by kind, follow it in the change at hand and recommend the restructure to
+  the user, naming what would move where.
 - **A mistake made twice in one repository becomes a check.** Add a lint
   rule, a type, or a test that fails on it. A line in CLAUDE.md or a comment
   does not stop the next agent from making it a third time.
