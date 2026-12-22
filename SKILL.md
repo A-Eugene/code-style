@@ -1,6 +1,16 @@
 ---
 name: code-style
-description: Rules for writing and reviewing code: the shortest version that works, one job per function or module, names that make the flow readable, typed signatures and typed constants, keyword arguments, files ordered as you would explain them, classes only where data lives, qualified calls, entry points apart from libraries, files grouped by feature, following the codebase or recommending a fix when its structure is poor, no suppressed type or lint errors, a check for any mistake made twice, errors that surface, comments that say why, tests that fail on broken code, code that matches the proposal it implements, and UI without explanatory text. Load it on any turn that writes, edits or reviews code.
+description: >-
+  Rules for writing and reviewing code: the shortest version that works, one
+  job per function or module, names that make the flow readable, typed
+  signatures and typed constants, keyword arguments, files ordered as you
+  would explain them, classes only where data lives, qualified calls, entry
+  points apart from libraries, files grouped by feature, following the
+  codebase or recommending a fix when its structure is poor, no suppressed
+  type or lint errors, a check for any mistake made twice, errors that
+  surface, comments that say why, tests that fail on broken code, code that
+  matches the proposal it implements, and UI without explanatory text. Load it
+  on any turn that writes, edits or reviews code.
 ---
 
 # code-style
