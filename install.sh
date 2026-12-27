@@ -8,6 +8,10 @@ cp SKILL.md "$dest"/
 rm -rf "$dest/hooks" "$dest/.claude-plugin"
 echo "installed: $dest"
 
+# Auto-update: ~/.claude/skill-updates/update.sh reinstalls this skill with this same command
+# when the source repository's main has moved past this install.
+bash update.sh register "$dest" "$@"
+
 # Codex always reads ~/.codex/AGENTS.md. --codex writes this skill there as a
 # marked block, which a later install replaces in place.
 if [ "${1:-}" = "--codex" ]; then
